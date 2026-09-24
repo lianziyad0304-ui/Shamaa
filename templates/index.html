@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>شمعة</title>
-</head>
-<body>
-    <h1>شمعة</h1>
-    <p>رفيقك الليلة.</p>
-    <a href="/tonight">الليلة</a>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+<h1>شمعة</h1>
+
+<p>مساحة هادئة تكتب فيها ليلتك، وتضلّ قريب من حالك.</p>
+
+<p><a href="/tonight">ابدأ الليلة</a></p>
+{% endblock %}

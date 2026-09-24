@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}الأيام السابقة · شمعة{% endblock %}
+
+{% block content %}
+<h1>الأيام السابقة</h1>
+
+{% if nights %}
+    <ul>
+        {% for night in nights %}
+            <li>{{ night }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>ما في ليالي محفوظة لهلّق.</p>
+{% endif %}
+{% endblock %}
