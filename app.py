@@ -26,16 +26,20 @@ def create_app():
 
         elif request.method == "POST":
             text = request.form["message"]
-            db.add_entry(DB_PATH, night=night, role="user", text=text)
 
             history = db.entries_for_night(DB_PATH, night)
-            reply = companion.respond(llm, history, text)
+            db.add_entry(DB_PATH, night=night, role="user", text=text)
 
+            reply = companion.respond(llm, history, text)
             db.add_entry(
                 DB_PATH, night=night, role="companion", text=reply.reply,
                 tags=reply.tags, flags={"pattern": reply.pattern},
             )
             return redirect("/tonight")
+
+    @app.route("/week")
+    def week():
+        return render_template("week.html")
 
     @app.route("/history")
     def history():

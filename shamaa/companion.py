@@ -37,4 +37,9 @@ def _to_messages(history):
 
 def respond(llm, history, message):
     messages = _to_messages(history) + [{"role": "user", "content": message}]
-    return llm.complete_json(system=SYSTEM_PROMPT, messages=messages, schema=CompanionReply)
+    return llm.complete_json(
+        system=SYSTEM_PROMPT,
+        messages=messages,
+        schema=CompanionReply,
+        max_tokens=1000,
+    )
