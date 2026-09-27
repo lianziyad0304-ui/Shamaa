@@ -63,9 +63,8 @@ CRISIS_PHRASES = [
     # لا يريد أن يعيش
     "ما بدي أعيش",
     "ما عاد بدي أعيش",
-    "ما بدي أكمل",
+    "ما بدي أكمل حياتي",
     "ما بقدر أكمل حياتي",
-    "مش قادر أكمل",
 
     # إنهاء الحياة
     "بدي أنهي حياتي",
@@ -73,17 +72,22 @@ CRISIS_PHRASES = [
     "بفكر أنتحر",
     "رح أقتل حالي",
     "بدي أقتل حالي",
+    # Safe only because NEVER_FIRE strips the idioms first — see detect_crisis.
+    "بدي أموت",
+    "يا ريتني مت",
+    "الموت أرحم",
 
     # إيذاء النفس
     "بدي أأذي حالي",
     "بدي أؤذي حالي",
+    "بدي أضرب حالي",
     "بجرح حالي",
 
     # يتمنى لو لم يكن موجودًا
     "أحسن لو ما كنت موجود",
     "الكل أحسن بدوني",
     "بتمنى ما أصحى",
-    "نفسي ما أفيق",
+    "بتمنى ما أفيق",
 
     # English
     "i want to die",
@@ -100,17 +104,37 @@ CRISIS_PHRASES = [
 # Harmless expressions that contain crisis-sounding words.
 # These are removed from the text BEFORE the check, so an idiom in the same
 # message cannot hide a real signal sitting next to it.
+#
+# ⚠️  This list carries "بدي أموت" above. Every idiom that ends in أموت has to
+#     be here, or it will fire on a joke. When you meet a new one, add it here.
 NEVER_FIRE = [
+    # المحبّة
     "بموت فيك",
     "بموت فيكي",
     "بموت فيها",
+    "بموت فيه",
+    "بموت فيهم",
+
+    # مبالغات يوميّة — "بدي أموت من ..."
     "أموت من الضحك",
     "بدي أموت من الضحك",
     "أموت من الجوع",
     "بدي أموت من الجوع",
+    "أموت من التعب",
+    "بدي أموت من التعب",
+    "أموت من البرد",
+    "بدي أموت من البرد",
+    "أموت من الشوق",
+    "بموت من الشوق",
+    "أموت من النوم",
+    "بدي أموت من النوم",
+
+    # تعب عادي، مش خطر
     "مرهق من حياتي",
     "مرهقة من حياتي",
     "تعبان من اليوم",
+
+    # English
     "died laughing",
     "dying to",
     "deadline",
