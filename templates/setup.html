@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}قبل ما نبدأ · شمعة{% endblock %}
+
+{% block content %}
+<h1>قبل ما نبدأ</h1>
+
+<p>سؤال واحد بس، عشان أحكي معك بالشكل الصح. بتقدر تغيّره بعدين.</p>
+
+<form method="post">
+    <p>
+        <label>
+            <input type="radio" name="gender" value="f" required>
+            أنثى
+        </label>
+    </p>
+    <p>
+        <label>
+            <input type="radio" name="gender" value="m">
+            ذكر
+        </label>
+    </p>
+    <button type="submit">يلّا نبدأ</button>
+</form>
+{% endblock %}

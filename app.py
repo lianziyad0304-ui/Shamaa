@@ -1,19 +1,30 @@
 from pathlib import Path
 
 from flask import Flask, request, render_template, redirect
-from shamaa import db, nights, companion
+from shamaa import crisis, db, nights, companion
 from shamaa import llm as llm_module
 
-llm = llm_module.build_llm()
+
 DB_PATH = Path(__file__).parent / "shamaa.db"
 
-COMPANION_UNAVAILABLE = (
-    "ما قدرت أرد عليك هلّق — يمكن النت ضعيف أو في مشكلة بسيطة عندي. "
-    "بس كل اللي كتبته محفوظ، وأنا هون لما ترجع."
+# Shown when the Companion cannot answer — no internet, no credit, API down.
+# The entry is still saved either way; only the reply is missing.
+COMPANION_UNAVAILABLE = {
+    "m": ("ما قدرت أرد عليك هلّق — يمكن النت ضعيف أو في مشكلة بسيطة عندي. "
+          "بس كل اللي كتبته محفوظ، وأنا هون لما ترجع."),
+    "f": ("ما قدرت أرد عليكِ هلّق — يمكن النت ضعيف أو في مشكلة بسيطة عندي. "
+          "بس كل اللي كتبتيه محفوظ، وأنا هون لما ترجعي."),
+}
+COMPANION_UNAVAILABLE_NEUTRAL = (
+    "ما قدرت أرد هلّق — يمكن النت ضعيف أو في مشكلة بسيطة عندي. "
+    "بس كل الكلام محفوظ، والمساحة ضايلة مفتوحة."
 )
 
 
-def create_app():
+def create_app(llm=None):
+    if llm is None:
+        llm = llm_module.build_llm()
+
     app = Flask(__name__)
     db.init_db(DB_PATH)
 
@@ -21,32 +32,58 @@ def create_app():
     def index():
         return render_template("index.html")
 
+    @app.route("/setup", methods=["GET", "POST"])
+    def setup():
+        if request.method == "POST":
+            choice = request.form.get("gender")
+            if choice in ("m", "f"):
+                db.set_setting(DB_PATH, "gender", choice)
+                return redirect("/tonight")
+        return render_template("setup.html")
+
     @app.route("/tonight", methods=["GET", "POST"])
     def tonight():
+        gender = db.get_setting(DB_PATH, "gender")
+        if gender is None:
+            return redirect("/setup")
+
         night = nights.night_key()
 
         if request.method == "GET":
             messages = db.entries_for_night(DB_PATH, night)
             return render_template("tonight.html", messages=messages)
 
-        elif request.method == "POST":
-            text = request.form["message"]
+        text = request.form["message"]
+        history = db.entries_for_night(DB_PATH, night)
 
-            history = db.entries_for_night(DB_PATH, night)
-            entry_id = db.add_entry(DB_PATH, night=night, role="user", text=text)
-
-            try:
-                reply = companion.respond(llm, history, text)
-            except Exception as exc:
-                app.logger.warning("companion failed: %s", exc)
-                db.add_entry(DB_PATH, night=night, role="companion",
-                             text=COMPANION_UNAVAILABLE)
-            else:
-                db.update_entry(DB_PATH, entry_id,
-                                tags=reply.tags, flags={"pattern": reply.pattern})
-                db.add_entry(DB_PATH, night=night, role="companion", text=reply.reply)
-
+        # ─── Crisis check runs BEFORE the model. Always. ───
+        # Nothing is sent to the API on this path. The response is fixed text
+        # from crisis.py, so it cannot vary, drift, or be talked around.
+        if crisis.detect_crisis(text):
+            db.add_entry(DB_PATH, night=night, role="user", text=text, tags=["أزمة"])
+            seen_already = any(e["role"] == "crisis" for e in history)
+            db.add_entry(
+                DB_PATH, night=night, role="crisis",
+                text=crisis.crisis_message(first_time=not seen_already, gender=gender),
+            )
             return redirect("/tonight")
+
+        entry_id = db.add_entry(DB_PATH, night=night, role="user", text=text)
+
+        try:
+            reply = companion.respond(llm, history, text)
+        except Exception as exc:
+            app.logger.warning("companion failed: %s", exc)
+            db.add_entry(
+                DB_PATH, night=night, role="companion",
+                text=COMPANION_UNAVAILABLE.get(gender, COMPANION_UNAVAILABLE_NEUTRAL),
+            )
+        else:
+            db.update_entry(DB_PATH, entry_id,
+                            tags=reply.tags, flags={"pattern": reply.pattern})
+            db.add_entry(DB_PATH, night=night, role="companion", text=reply.reply)
+
+        return redirect("/tonight")
 
     @app.route("/week")
     def week():

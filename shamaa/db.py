@@ -22,6 +22,11 @@ CREATE TABLE IF NOT EXISTS entries (
 );
 CREATE INDEX IF NOT EXISTS idx_entries_night ON entries (night, id);
 
+CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS reflections (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     week_start TEXT NOT NULL UNIQUE,
@@ -105,6 +110,21 @@ def all_nights(path) -> list[str]:
             "SELECT DISTINCT night FROM entries WHERE role = 'user' ORDER BY night DESC"
         ).fetchall()
     return [r["night"] for r in rows]
+
+
+def get_setting(path, key: str, default: str | None = None) -> str | None:
+    with connect(path) as conn:
+        row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def set_setting(path, key: str, value: str) -> None:
+    with connect(path) as conn:
+        conn.execute(
+            """INSERT INTO settings (key, value) VALUES (?, ?)
+               ON CONFLICT(key) DO UPDATE SET value = excluded.value""",
+            (key, value),
+        )
 
 
 def save_reflection(path, week_start: str, quotes: list[dict], thread: str, closing: str) -> None:
