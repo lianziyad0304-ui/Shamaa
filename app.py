@@ -7,6 +7,11 @@ from shamaa import llm as llm_module
 llm = llm_module.build_llm()
 DB_PATH = Path(__file__).parent / "shamaa.db"
 
+COMPANION_UNAVAILABLE = (
+    "ما قدرت أرد عليك هلّق — يمكن النت ضعيف أو في مشكلة بسيطة عندي. "
+    "بس كل اللي كتبته محفوظ، وأنا هون لما ترجع."
+)
+
 
 def create_app():
     app = Flask(__name__)
@@ -28,13 +33,19 @@ def create_app():
             text = request.form["message"]
 
             history = db.entries_for_night(DB_PATH, night)
-            db.add_entry(DB_PATH, night=night, role="user", text=text)
+            entry_id = db.add_entry(DB_PATH, night=night, role="user", text=text)
 
-            reply = companion.respond(llm, history, text)
-            db.add_entry(
-                DB_PATH, night=night, role="companion", text=reply.reply,
-                tags=reply.tags, flags={"pattern": reply.pattern},
-            )
+            try:
+                reply = companion.respond(llm, history, text)
+            except Exception as exc:
+                app.logger.warning("companion failed: %s", exc)
+                db.add_entry(DB_PATH, night=night, role="companion",
+                             text=COMPANION_UNAVAILABLE)
+            else:
+                db.update_entry(DB_PATH, entry_id,
+                                tags=reply.tags, flags={"pattern": reply.pattern})
+                db.add_entry(DB_PATH, night=night, role="companion", text=reply.reply)
+
             return redirect("/tonight")
 
     @app.route("/week")
