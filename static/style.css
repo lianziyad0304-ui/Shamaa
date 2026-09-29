@@ -1,0 +1,273 @@
+/* Shamaa — candlelight.
+   One stylesheet, no framework, no web fonts. Nothing is loaded from the
+   internet: the audience for this app has expensive, unreliable bandwidth,
+   and a page that waits on a font CDN is a page that doesn't open.
+
+   Colours live as variables at the top. Change them there, not below. */
+
+:root {
+    /* A navy ramp, and one warm light above it. Ordinary text is kept cool
+       and dim on purpose — if everything were the warm yellow, the yellow
+       would stop meaning anything. It is reserved for light: headings, the
+       person's own quoted words, the button, the flame. */
+    --bg:       #261C2C;   /* the page — deepest, furthest back */
+    --surface:  #3E2C41;   /* writing box, crisis card */
+    --raised:   #5C527F;   /* their own words, lifted forward */
+    --amber:    #D6CD6D;   /* flame's outer edge, borders, button */
+    --flame:    #E8E085;   /* the light itself */
+    --cream:    #E2DEE8;   /* body text — cool, so the light stands apart */
+    --muted:    #6E85B2;   /* quiet text */
+    --line:     #5C527F;   /* hairlines */
+    --alarm:    #D97B6C;   /* crisis only — used nowhere else */
+
+    --radius: 14px;
+    --measure: 40rem;      /* max line length; longer is tiring to read */
+}
+
+/* ── base ────────────────────────────────────────────────────────── */
+
+body {
+    margin: 0;
+    padding: 0 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Tahoma", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.85;           /* Arabic needs more room than Latin */
+    -webkit-text-size-adjust: 100%;
+}
+
+main {
+    max-width: var(--measure);
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--flame);
+    margin: 2rem 0 0.5rem;
+}
+
+p { margin: 0 0 1rem; }
+
+a {
+    color: var(--amber);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+a:hover { border-bottom-color: var(--amber); }
+
+.muted {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* ── nav ─────────────────────────────────────────────────────────── */
+
+nav {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 1.25rem 0 0.75rem;
+    display: flex;
+    flex-wrap: wrap;             /* stacks instead of overflowing on a phone */
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+nav a:hover { color: var(--cream); }
+
+/* ── the conversation ────────────────────────────────────────────── */
+
+.msg {
+    margin: 1.5rem 0;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    max-width: 85%;
+}
+
+/* what the person wrote — raised, and pulled to the start edge (right in RTL) */
+.msg-user {
+    background: var(--raised);
+    margin-inline-start: 0;
+    margin-inline-end: auto;
+    border-inline-start: 2px solid var(--amber);
+}
+
+/* the Companion — quieter, set back */
+.msg-companion {
+    background: transparent;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+    padding-inline: 0;
+    color: var(--cream);
+}
+
+/* the crisis card — deliberately unlike everything else on the site */
+.msg-crisis {
+    background: var(--surface);
+    border: 1px solid var(--alarm);
+    max-width: 100%;
+    white-space: pre-line;       /* the message is written with real line breaks */
+}
+
+.who {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.02em;
+}
+
+.msg-crisis .who { color: var(--alarm); }
+
+.msg p:last-child { margin-bottom: 0; }
+
+/* ── writing box ─────────────────────────────────────────────────── */
+
+form { margin: 2rem 0 0; }
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    background: var(--surface);
+    color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+}
+
+textarea::placeholder { color: var(--muted); }
+
+button {
+    margin-top: 0.85rem;
+    padding: 0.6rem 1.6rem;
+    background: var(--amber);
+    color: #241a12;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: var(--flame); }
+
+/* ── this week ───────────────────────────────────────────────────── */
+
+blockquote {
+    margin: 2rem 0;
+    padding-inline-start: 1.15rem;
+    border-inline-start: 2px solid var(--amber);
+}
+
+blockquote p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--flame);
+    margin-bottom: 0.4rem;
+}
+
+cite {
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ── history ─────────────────────────────────────────────────────── */
+
+ul { list-style: none; padding: 0; }
+
+li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.tag {
+    display: inline-block;
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    padding: 0.15rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ── setup page ──────────────────────────────────────────────────── */
+
+label {
+    display: block;
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    margin-inline-end: 0.5rem;
+    accent-color: var(--amber);
+}
+
+/* ── the candle, on the landing page. pure CSS, no image ─────────── */
+
+.candle {
+    width: 46px;
+    margin: 2.5rem auto 2rem;
+    text-align: center;
+}
+
+.flame {
+    width: 16px;
+    height: 34px;
+    margin: 0 auto 2px;
+    background: radial-gradient(ellipse at 50% 80%,
+                var(--flame) 0%, var(--amber) 45%, transparent 72%);
+    border-radius: 50% 50% 46% 46%;
+    animation: flicker 2.6s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+
+.wax {
+    width: 26px;
+    height: 74px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #e8dcc6 0%, #bfae92 100%);
+    border-radius: 4px 4px 2px 2px;
+}
+
+@keyframes flicker {
+    0%, 100% { transform: scale(1)      rotate(-1deg); opacity: 0.95; }
+    30%      { transform: scale(1.08)   rotate(1.5deg); opacity: 1; }
+    60%      { transform: scale(0.96)   rotate(-1.5deg); opacity: 0.9; }
+}
+
+/* Anyone who has asked their system not to animate things gets a still flame.
+   Worth honouring generally, and more so for an audience under stress. */
+@media (prefers-reduced-motion: reduce) {
+    .flame { animation: none; }
+}
+
+/* ── phones ──────────────────────────────────────────────────────── */
+
+@media (max-width: 30rem) {
+    body { padding: 0 1rem 3rem; font-size: 1rem; }
+    h1 { font-size: 1.4rem; }
+    .msg { max-width: 100%; }
+    blockquote p { font-size: 1.1rem; }
+    nav { gap: 0.9rem; }
+}

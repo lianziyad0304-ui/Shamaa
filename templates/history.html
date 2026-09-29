@@ -5,13 +5,24 @@
 {% block content %}
 <h1>الأيام السابقة</h1>
 
-{% if nights %}
-    <ul>
-        {% for night in nights %}
-            <li>{{ night }}</li>
+{% if past %}
+    {% for night, entries in past %}
+        <h2 class="muted">{{ night | arabic_date }}</h2>
+        {% for e in entries %}
+            <div class="msg msg-user">
+                <p dir="auto">{{ e.text }}</p>
+                {% if e.tags %}
+                    <div>
+                        {% for tag in e.tags %}
+                            <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
         {% endfor %}
-    </ul>
+    {% endfor %}
 {% else %}
-    <p>ما في ليالي محفوظة لهلّق.</p>
+    <p class="muted">ما في ليالي محفوظة لهلّق.</p>
+    <p><a href="/tonight">اكتب الليلة</a></p>
 {% endif %}
 {% endblock %}

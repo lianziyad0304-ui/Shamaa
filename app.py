@@ -116,8 +116,13 @@ def create_app(llm=None):
 
     @app.route("/history")
     def history():
-        nights_list = db.all_nights(DB_PATH)
-        return render_template("history.html", nights=nights_list)
+        # newest night first, each with only what the person wrote
+        past = [
+            (night, [e for e in db.entries_for_night(DB_PATH, night)
+                     if e["role"] == "user"])
+            for night in db.all_nights(DB_PATH)
+        ]
+        return render_template("history.html", past=past)
 
     return app
 
