@@ -1,25 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}قبل ما نبدأ · شمعة{% endblock %}
+{% block title %}Before we start · Shamaa{% endblock %}
 
 {% block content %}
-<h1>قبل ما نبدأ</h1>
+<h1>Before we start</h1>
 
-<p>سؤال واحد بس، عشان أحكي معك بالشكل الصح. بتقدر تغيّره بعدين.</p>
+<p>Just one question, so Shamaa speaks to you the right way. You can change it
+later.</p>
+
+<p class="muted">Arabic conjugates by gender, and there's no natural neutral
+form in speech — so this is asked once rather than guessed.</p>
 
 <form method="post">
     <p>
         <label>
             <input type="radio" name="gender" value="f" required>
-            أنثى
+            Female
         </label>
     </p>
     <p>
         <label>
             <input type="radio" name="gender" value="m">
-            ذكر
+            Male
         </label>
     </p>
-    <button type="submit">يلّا نبدأ</button>
+    <button type="submit">Let's begin</button>
 </form>
 {% endblock %}

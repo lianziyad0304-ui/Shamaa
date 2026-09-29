@@ -36,3 +36,19 @@ def arabic_date(iso: str) -> str:
     """'2026-09-14' -> 'الاثنين 14 سبتمبر'"""
     d = date.fromisoformat(iso)
     return f"{ARABIC_DAYS[d.weekday()]} {d.day} {ARABIC_MONTHS[d.month - 1]}"
+
+
+ENGLISH_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday",
+                "Friday", "Saturday", "Sunday"]
+ENGLISH_MONTHS = ["January", "February", "March", "April", "May", "June",
+                  "July", "August", "September", "October", "November", "December"]
+
+
+def english_date(iso: str) -> str:
+    """'2026-09-14' -> 'Monday 14 September'
+
+    Built by hand rather than with strftime, because the no-leading-zero flag
+    differs between Windows (%#d) and everywhere else (%-d).
+    """
+    d = date.fromisoformat(iso)
+    return f"{ENGLISH_DAYS[d.weekday()]} {d.day} {ENGLISH_MONTHS[d.month - 1]}"

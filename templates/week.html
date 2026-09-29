@@ -1,38 +1,39 @@
 {% extends "base.html" %}
 
-{% block title %}هذا الأسبوع · شمعة{% endblock %}
+{% block title %}This Week · Shamaa{% endblock %}
 
 {% block content %}
-<h1>هذا الأسبوع</h1>
+<h1>This Week</h1>
 
 <p class="muted">
-    من {{ start | arabic_date }} لـ {{ end | arabic_date }} —
-    {{ entry_count }} ليلة مكتوبة
+    {{ start | date }} to {{ end | date }} —
+    {{ entry_count }} night{{ "" if entry_count == 1 else "s" }} written
 </p>
 
 {% if reflection %}
     {% for q in reflection.quotes %}
         <blockquote>
             <p dir="auto">{{ q.text }}</p>
-            <cite>{{ q.night | arabic_date }}</cite>
+            <cite>{{ q.night | date }}</cite>
         </blockquote>
     {% endfor %}
 
-    <p>{{ reflection.thread }}</p>
-    <p>{{ reflection.closing }}</p>
+    <p dir="auto">{{ reflection.thread }}</p>
+    <p dir="auto">{{ reflection.closing }}</p>
 
     <form method="post">
-        <button type="submit">اعكس الأسبوع من جديد</button>
+        <button type="submit">Read the week again</button>
     </form>
 
 {% elif entry_count >= 2 %}
-    <p>في {{ entry_count }} ليالي مكتوبة هالأسبوع.</p>
+    <p>There are {{ entry_count }} nights written this week.</p>
     <form method="post">
-        <button type="submit">اقرأ أسبوعي</button>
+        <button type="submit">Read my week</button>
     </form>
 
 {% else %}
-    <p>لسا ما في كفاية كلام لهالأسبوع. اكتب ليلتين أو أكتر، وبنرجع نقرأهم سوا.</p>
-    <p><a href="/tonight">اكتب الليلة</a></p>
+    <p>Not enough written this week yet. Write two nights or more, and we'll
+    read them back together.</p>
+    <p><a href="/tonight">Write tonight</a></p>
 {% endif %}
 {% endblock %}

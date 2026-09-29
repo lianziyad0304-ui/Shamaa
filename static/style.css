@@ -37,16 +37,23 @@ body {
     -webkit-text-size-adjust: 100%;
 }
 
+/* The page's content sits inside a hairline frame, slightly lifted off the
+   background, so text is held rather than floating. Faint on purpose — it
+   should register as a container, not as a box you keep noticing. */
 main {
     max-width: var(--measure);
-    margin: 0 auto;
+    margin: 1.5rem auto 0;
+    padding: 0.5rem 1.6rem 2rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
 }
 
 h1 {
     font-size: 1.6rem;
     font-weight: 600;
     color: var(--flame);
-    margin: 2rem 0 0.5rem;
+    margin: 1.6rem 0 0.5rem;
 }
 
 p { margin: 0 0 1rem; }
@@ -111,7 +118,7 @@ nav a:hover { color: var(--cream); }
 
 /* the crisis card — deliberately unlike everything else on the site */
 .msg-crisis {
-    background: var(--surface);
+    background: var(--bg);          /* recessed, not raised — it is a stop */
     border: 1px solid var(--alarm);
     max-width: 100%;
     white-space: pre-line;       /* the message is written with real line breaks */
@@ -137,7 +144,7 @@ textarea {
     width: 100%;
     box-sizing: border-box;
     padding: 1rem;
-    background: var(--surface);
+    background: var(--bg);          /* inset against the frame */
     color: var(--cream);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -203,7 +210,7 @@ li {
     display: inline-block;
     margin: 0.2rem 0.3rem 0.2rem 0;
     padding: 0.15rem 0.7rem;
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 999px;
     font-size: 0.8rem;
@@ -265,7 +272,8 @@ input[type="radio"] {
 /* ── phones ──────────────────────────────────────────────────────── */
 
 @media (max-width: 30rem) {
-    body { padding: 0 1rem 3rem; font-size: 1rem; }
+    body { padding: 0 0.75rem 3rem; font-size: 1rem; }
+    main { padding: 0.4rem 1rem 1.6rem; border-radius: 14px; margin-top: 1rem; }
     h1 { font-size: 1.4rem; }
     .msg { max-width: 100%; }
     blockquote p { font-size: 1.1rem; }

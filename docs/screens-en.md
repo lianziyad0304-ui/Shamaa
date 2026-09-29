@@ -1,5 +1,47 @@
 # Shamaa — every screen in English
 
+> **Capturing screenshots.** `docs/make-demo-data.py` starts the app on port
+> 5001 against a throwaway database seeded with realistic entries, so the real
+> `shamaa.db` is never touched and no API calls are made. Run it, open
+> http://127.0.0.1:5001, and capture with Win+Shift+S at a phone-width window.
+
+---
+
+## What each screen looks like
+
+The whole site is one stylesheet — no framework, no web fonts, nothing loaded
+from outside. Right-to-left throughout, with `dir="auto"` on anything the
+person wrote so an English entry still renders correctly inside an Arabic page.
+
+**Home** — the nav, then a CSS candle (no image file) with a flame that
+flickers, unless the viewer's system asks for reduced motion. The name in the
+light colour, three short paragraphs, and one link onward. Nothing else.
+
+**Tonight** — the night's conversation, oldest first. The person's own entries
+sit in a raised card with a bright edge on the start side. The Companion's
+replies have no card at all: plain text, set back from the opposite margin, so
+the two voices are told apart by *position and weight* rather than by colour.
+The crisis card is the one place a warm red appears anywhere in the site — the
+only element with a full border, so it reads as different in peripheral vision
+before a word is read. Then the writing box and one button.
+
+**This Week** — the week's range and how many nights were written, then the
+quotes as large pull-quotes in the light colour, each with its date beneath in
+small muted text. The connecting thread and the closing line follow in ordinary
+body text, so the person's own words stay the largest thing on the page. Below
+that, a button to regenerate.
+
+**Past Days** — nights newest first, each date as a small muted heading with
+that night's entries under it, tags as rounded chips. The Companion's replies
+are not shown here; this page is the person's own record.
+
+Layout caps line length at 40rem — longer lines are tiring — and at phone width
+everything drops to full-width with tighter spacing. Arabic runs at line-height
+1.85 throughout, noticeably looser than a Latin default, because the script
+needs the vertical room.
+
+---
+
 Shamaa's interface is Arabic, written for people in Gaza. This file translates
 every visible string so a reader who does not read Arabic can follow the app
 screen by screen.

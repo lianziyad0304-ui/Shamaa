@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}الأيام السابقة · شمعة{% endblock %}
+{% block title %}Past Days · Shamaa{% endblock %}
 
 {% block content %}
-<h1>الأيام السابقة</h1>
+<h1>Past Days</h1>
 
 {% if past %}
     {% for night, entries in past %}
-        <h2 class="muted">{{ night | arabic_date }}</h2>
+        <h2 class="muted">{{ night | date }}</h2>
         {% for e in entries %}
             <div class="msg msg-user">
                 <p dir="auto">{{ e.text }}</p>
                 {% if e.tags %}
                     <div>
                         {% for tag in e.tags %}
-                            <span class="tag">{{ tag }}</span>
+                            <span class="tag" dir="auto">{{ tag }}</span>
                         {% endfor %}
                     </div>
                 {% endif %}
@@ -22,7 +22,7 @@
         {% endfor %}
     {% endfor %}
 {% else %}
-    <p class="muted">ما في ليالي محفوظة لهلّق.</p>
-    <p><a href="/tonight">اكتب الليلة</a></p>
+    <p class="muted">No nights saved yet.</p>
+    <p><a href="/tonight">Write tonight</a></p>
 {% endif %}
 {% endblock %}

@@ -28,7 +28,9 @@ def create_app(llm=None):
     app = Flask(__name__)
     db.init_db(DB_PATH)
 
-    # lets templates write {{ "2026-09-21" | arabic_date }} -> "الاثنين 21 سبتمبر"
+    # {{ "2026-09-21" | date }} -> "Monday 21 September"
+    # The interface is English; arabic_date is kept for an Arabic build.
+    app.jinja_env.filters["date"] = nights.english_date
     app.jinja_env.filters["arabic_date"] = nights.arabic_date
 
     @app.route("/")
