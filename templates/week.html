@@ -5,5 +5,34 @@
 {% block content %}
 <h1>هذا الأسبوع</h1>
 
-<p>هاي الصفحة بتصير شغّالة في الخطوة ٤ (الـ Reflector).</p>
+<p class="muted">
+    من {{ start | arabic_date }} لـ {{ end | arabic_date }} —
+    {{ entry_count }} ليلة مكتوبة
+</p>
+
+{% if reflection %}
+    {% for q in reflection.quotes %}
+        <blockquote>
+            <p dir="auto">{{ q.text }}</p>
+            <cite>{{ q.night | arabic_date }}</cite>
+        </blockquote>
+    {% endfor %}
+
+    <p>{{ reflection.thread }}</p>
+    <p>{{ reflection.closing }}</p>
+
+    <form method="post">
+        <button type="submit">اعكس الأسبوع من جديد</button>
+    </form>
+
+{% elif entry_count >= 2 %}
+    <p>في {{ entry_count }} ليالي مكتوبة هالأسبوع.</p>
+    <form method="post">
+        <button type="submit">اقرأ أسبوعي</button>
+    </form>
+
+{% else %}
+    <p>لسا ما في كفاية كلام لهالأسبوع. اكتب ليلتين أو أكتر، وبنرجع نقرأهم سوا.</p>
+    <p><a href="/tonight">اكتب الليلة</a></p>
+{% endif %}
 {% endblock %}

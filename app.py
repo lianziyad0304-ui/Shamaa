@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from flask import Flask, request, render_template, redirect
-from shamaa import crisis, db, nights, companion
+from shamaa import crisis, db, nights, companion, reflector
 from shamaa import llm as llm_module
 
 
@@ -27,6 +27,9 @@ def create_app(llm=None):
 
     app = Flask(__name__)
     db.init_db(DB_PATH)
+
+    # lets templates write {{ "2026-09-21" | arabic_date }} -> "الاثنين 21 سبتمبر"
+    app.jinja_env.filters["arabic_date"] = nights.arabic_date
 
     @app.route("/")
     def index():
@@ -85,9 +88,31 @@ def create_app(llm=None):
 
         return redirect("/tonight")
 
-    @app.route("/week")
+    @app.route("/week", methods=["GET", "POST"])
     def week():
-        return render_template("week.html")
+        start, end = nights.week_bounds()
+        entries = db.user_entries_between(DB_PATH, start, end)
+
+        if request.method == "POST":
+            try:
+                result = reflector.reflect(llm, entries)
+            except Exception as exc:
+                app.logger.warning("reflector failed: %s", exc)
+                result = None
+            if result:
+                db.save_reflection(
+                    DB_PATH, start,
+                    [q.model_dump() for q in result.quotes],
+                    result.thread, result.closing,
+                )
+            return redirect("/week")
+
+        return render_template(
+            "week.html",
+            reflection=db.get_reflection(DB_PATH, start),
+            entry_count=len(entries),
+            start=start, end=end,
+        )
 
     @app.route("/history")
     def history():
