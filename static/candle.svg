@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="شمعة">
+  <!-- The browser-tab icon. Transparent background and static on purpose: at
+       16px in browser chrome the page's flicker would only read as noise. -->
+
+  <!-- wax -->
+  <rect x="11" y="13" width="10" height="17" rx="2" fill="url(#wax)"/>
+
+  <!-- flame -->
+  <path d="M16 1.5c3.5 4.5 5 7 5 9.5a5 5 0 0 1-10 0c0-2.5 1.5-5 5-9.5z"
+        fill="#E8E085"/>
+  <path d="M16 6.5c1.9 2.6 2.6 4 2.6 5.3a2.6 2.6 0 0 1-5.2 0c0-1.3.7-2.7 2.6-5.3z"
+        fill="#FFF6C2"/>
+
+  <defs>
+    <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2E9D6"/>
+      <stop offset="1" stop-color="#A8967A"/>
+    </linearGradient>
+  </defs>
+</svg>

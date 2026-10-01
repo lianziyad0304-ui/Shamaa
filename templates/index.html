@@ -6,22 +6,13 @@
     <div class="wax"></div>
 </div>
 
-<h1>Shamaa</h1>
+<h1>{{ "شمعة" if lang == "ar" else "Shamaa" }}</h1>
 
-<p>
-    A space to write your night into, quietly, with no one judging you.
-</p>
+<p>{{ t.index_tagline }}</p>
 
-<p>
-    Shamaa doesn't fix the situation — nothing fixes what's happening.
-    But when pressure lasts a long time, a person forgets who they are,
-    and how they want to treat the people closest to them.
-    Here you write, and each week we read back what you've been saying.
-</p>
+<p>{{ t.index_body }}</p>
 
-<p class="muted">
-    Everything you write stays on your device.
-</p>
+<p class="muted">{{ t.index_privacy }}</p>
 
-<p><a href="/tonight">Start tonight →</a></p>
+<p><a href="/tonight">{{ t.index_cta }}</a></p>
 {% endblock %}

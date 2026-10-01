@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}This Week · Shamaa{% endblock %}
+{% block title %}{{ t.week_title }} · Shamaa{% endblock %}
 
 {% block content %}
-<h1>This Week</h1>
+<h1>{{ t.week_title }}</h1>
 
 <p class="muted">
-    {{ start | date }} to {{ end | date }} —
-    {{ entry_count }} night{{ "" if entry_count == 1 else "s" }} written
+    {{ t.week_range.format(start=fmt_date(start), end=fmt_date(end),
+                           n=entry_count, s="" if entry_count == 1 else "s") }}
 </p>
 
 {% if reflection %}
     {% for q in reflection.quotes %}
         <blockquote>
             <p dir="auto">{{ q.text }}</p>
-            <cite>{{ q.night | date }}</cite>
+            <cite>{{ fmt_date(q.night) }}</cite>
         </blockquote>
     {% endfor %}
 
@@ -22,18 +22,16 @@
     <p dir="auto">{{ reflection.closing }}</p>
 
     <form method="post">
-        <button type="submit">Read the week again</button>
+        <button type="submit">{{ t.week_again }}</button>
     </form>
 
 {% elif entry_count >= 2 %}
-    <p>There are {{ entry_count }} nights written this week.</p>
     <form method="post">
-        <button type="submit">Read my week</button>
+        <button type="submit">{{ t.week_read }}</button>
     </form>
 
 {% else %}
-    <p>Not enough written this week yet. Write two nights or more, and we'll
-    read them back together.</p>
-    <p><a href="/tonight">Write tonight</a></p>
+    <p>{{ t.week_not_enough }}</p>
+    <p><a href="/tonight">{{ t.week_write }}</a></p>
 {% endif %}
 {% endblock %}

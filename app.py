@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from flask import Flask, request, render_template, redirect
-from shamaa import crisis, db, nights, companion, reflector
+from shamaa import crisis, db, nights, companion, reflector, strings
 from shamaa import llm as llm_module
 
 
@@ -28,10 +28,27 @@ def create_app(llm=None):
     app = Flask(__name__)
     db.init_db(DB_PATH)
 
-    # {{ "2026-09-21" | date }} -> "Monday 21 September"
-    # The interface is English; arabic_date is kept for an Arabic build.
-    app.jinja_env.filters["date"] = nights.english_date
-    app.jinja_env.filters["arabic_date"] = nights.arabic_date
+    @app.context_processor
+    def interface_language():
+        """Every template gets `t` (its strings) and `fmt_date` in the chosen
+        language. The choice lives in the settings table, same as gender."""
+        code = db.get_setting(DB_PATH, "lang", strings.DEFAULT)
+        return {
+            "lang": code,
+            "t": strings.for_lang(code),
+            "fmt_date": nights.arabic_date if code == "ar" else nights.english_date,
+        }
+
+    @app.route("/lang/<code>")
+    def set_language(code):
+        if code in strings.STRINGS:
+            db.set_setting(DB_PATH, "lang", code)
+        # Only ever return to a path on this site — never follow an outside
+        # referrer, which would let another page bounce someone through here.
+        back = request.referrer or "/"
+        if not back.startswith(request.host_url):
+            back = "/"
+        return redirect(back)
 
     @app.route("/")
     def index():

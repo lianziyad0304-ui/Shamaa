@@ -1,37 +1,36 @@
 {% extends "base.html" %}
 
-{% block title %}Tonight · Shamaa{% endblock %}
+{% block title %}{{ t.tonight_title }} · Shamaa{% endblock %}
 
 {% block content %}
-<h1>Tonight</h1>
+<h1>{{ t.tonight_title }}</h1>
 
 {% if messages %}
     {% for message in messages %}
         {% if message.role == "user" %}
             <div class="msg msg-user">
-                <span class="who">You</span>
+                <span class="who">{{ t.tonight_you }}</span>
                 <p dir="auto">{{ message.text }}</p>
             </div>
         {% elif message.role == "crisis" %}
             <div class="msg msg-crisis">
-                <span class="who">A pause</span>
+                <span class="who">{{ t.tonight_pause }}</span>
                 <p dir="auto">{{ message.text }}</p>
             </div>
         {% else %}
             <div class="msg msg-companion">
-                <span class="who">Shamaa</span>
+                <span class="who">{{ t.tonight_shamaa }}</span>
                 <p dir="auto">{{ message.text }}</p>
             </div>
         {% endif %}
     {% endfor %}
 {% else %}
-    <p class="muted">Nothing written yet. Start with any sentence — it doesn't
-    have to be tidy.</p>
+    <p class="muted">{{ t.tonight_empty }}</p>
 {% endif %}
 
 <form method="post">
     <textarea name="message" rows="4" required
-              placeholder="How was your day?"></textarea>
-    <button type="submit">Send</button>
+              placeholder="{{ t.tonight_placeholder }}"></textarea>
+    <button type="submit">{{ t.tonight_send }}</button>
 </form>
 {% endblock %}

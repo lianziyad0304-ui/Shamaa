@@ -24,6 +24,102 @@
     --measure: 40rem;      /* max line length; longer is tiring to read */
 }
 
+/* ── falling stars, in the margins ───────────────────────────────────
+   Three layers drifting at different speeds, so they read as depth rather
+   than as one sheet sliding past. Pure CSS — repeating radial-gradients
+   animated by background-position; no images, no JS, nothing to download.
+
+   They are only ever visible beside the page, because `main` sits above
+   them with a solid background and covers the middle.
+
+   Kept faint on purpose: this is an app someone opens on a bad night, and
+   movement in the corner of the eye is the last thing that should compete
+   with what they are trying to write. */
+
+.stars,
+.stars::before,
+.stars::after {
+    content: "";
+    position: fixed;
+    inset: -20vh 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;              /* follows --flame, just quietly */
+}
+
+/* far — smallest, slowest */
+.stars {
+    background-image:
+        radial-gradient(1px 1px at 18% 12%,  var(--flame), transparent),
+        radial-gradient(1px 1px at 72% 34%,  var(--flame), transparent),
+        radial-gradient(1px 1px at 41% 67%,  var(--flame), transparent),
+        radial-gradient(1px 1px at 88% 81%,  var(--flame), transparent),
+        radial-gradient(1px 1px at 9%  92%,  var(--flame), transparent);
+    background-size: 280px 280px;
+    animation: drift 150s linear infinite;
+}
+
+/* middle */
+.stars::before {
+    background-image:
+        radial-gradient(1.4px 1.4px at 30% 22%, var(--flame), transparent),
+        radial-gradient(1.4px 1.4px at 83% 55%, var(--flame), transparent),
+        radial-gradient(1.4px 1.4px at 55% 88%, var(--flame), transparent);
+    background-size: 210px 210px;
+    animation: drift-mid 95s linear infinite;
+    opacity: 0.55;
+}
+
+/* near — largest, fastest, fewest */
+.stars::after {
+    background-image:
+        radial-gradient(2px 2px at 64% 18%, var(--flame), transparent),
+        radial-gradient(2px 2px at 22% 71%, var(--flame), transparent);
+    background-size: 360px 360px;
+    animation: drift-near 62s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes drift      { to { background-position: 0 280px; } }
+@keyframes drift-mid  { to { background-position: 0 210px; } }
+@keyframes drift-near { to { background-position: 0 360px; } }
+
+/* A one-off shower when you move between sections. Denser and quicker than
+   the ambient layers, and it fades out rather than stopping. Hidden until the
+   script adds .run, so it never plays on a page nobody navigated to. */
+.starfall {
+    position: fixed;
+    inset: -30vh 0 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background-image:
+        radial-gradient(1.6px 1.6px at 12% 8%,  var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 37% 26%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 61% 14%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 84% 39%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 24% 58%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 70% 72%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 48% 88%, var(--flame), transparent),
+        radial-gradient(1.6px 1.6px at 92% 66%, var(--flame), transparent);
+    background-size: 190px 190px;
+}
+
+.starfall.run { animation: starfall 2.8s cubic-bezier(.33, .1, .35, 1) 1; }
+
+@keyframes starfall {
+    0%   { opacity: 0;    transform: translateY(-14vh); }
+    18%  { opacity: 0.7; }
+    70%  { opacity: 0.45; }
+    100% { opacity: 0;    transform: translateY(46vh); }
+}
+
+/* Someone who has asked their system to stop animations gets a still sky. */
+@media (prefers-reduced-motion: reduce) {
+    .stars, .stars::before, .stars::after { animation: none; }
+    .starfall.run { animation: none; }
+}
+
 /* ── base ────────────────────────────────────────────────────────── */
 
 body {
@@ -31,22 +127,43 @@ body {
     padding: 0 1.25rem 4rem;
     background: var(--bg);
     color: var(--cream);
-    font-family: "Segoe UI", "Noto Naskh Arabic", "Tahoma", sans-serif;
+    /* Fraunces has no Arabic glyphs at all, so the browser falls through to
+       Alexandria for every Arabic character and uses Fraunces for Latin.
+       Two families rather than one: Fraunces has a character no Arabic-and-
+       Latin family matches, and that was worth more here than a perfect pair. */
+    font-family: "Fraunces", "Parastoo", Georgia, "Noto Naskh Arabic", serif;
+    font-weight: 300;
     font-size: 1.05rem;
-    line-height: 1.85;           /* Arabic needs more room than Latin */
+    line-height: 1.9;            /* thin text needs even more air than usual */
     -webkit-text-size-adjust: 100%;
 }
 
 /* The page's content sits inside a hairline frame, slightly lifted off the
    background, so text is held rather than floating. Faint on purpose — it
    should register as a container, not as a box you keep noticing. */
+/* Parastoo ships 400-700 only — there is no thin. Asking for 300 just renders
+   400, so the Arabic is set at its real weight and sized up instead. */
+html[lang="ar"] body { font-weight: 400; font-size: 1.22rem; }
+html[lang="ar"] h1,
+html[lang="ar"] h2 { font-weight: 500; }
+
+/* The writing itself is Arabic whichever language the interface is in, so the
+   entries and the Companion's replies get the same bump on the English pages
+   too — otherwise Arabic looks shrunken inside an English page. */
+.msg p { font-size: 1.18rem; }
+
 main {
+    position: relative;
+    z-index: 1;                     /* sits over the stars, hiding them behind
+                                       the page and leaving them in the margins */
     max-width: var(--measure);
     margin: 1.5rem auto 0;
     padding: 0.5rem 1.6rem 2rem;
-    border: 1px solid var(--line);
+    border: 2px solid #000;
     border-radius: 18px;
     background: var(--surface);
+    box-shadow: 0 8px 30px #0008;   /* the shadow is what makes the black read
+                                       as an edge rather than a dark smear */
 }
 
 h1 {
@@ -74,6 +191,8 @@ a:hover { border-bottom-color: var(--amber); }
 /* ── nav ─────────────────────────────────────────────────────────── */
 
 nav {
+    position: relative;
+    z-index: 1;
     max-width: var(--measure);
     margin: 0 auto;
     padding: 1.25rem 0 0.75rem;
@@ -89,6 +208,40 @@ nav a {
 }
 
 nav a:hover { color: var(--cream); }
+
+/* Language toggle: both options always visible, in the same place, at the same
+   size. The control never changes shape — only which half is lit. A button
+   whose label flips ("English" ⇄ "عربي") makes you read it every time to work
+   out whether it shows the current language or the other one. */
+/* A recessed well with the chosen half raised out of it. Reads as a physical
+   switch, and sits naturally next to the black frame around the page. */
+nav .lang {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    background: #00000038;
+    border-radius: 7px;
+    padding: 2px;
+}
+
+nav .lang .sep { display: none; }
+
+nav .lang a {
+    min-width: 2.2rem;
+    text-align: center;
+    padding: 0.1rem 0;
+    font-size: 0.72rem;
+    border-radius: 5px;
+    color: var(--muted);
+    border-bottom: none;
+}
+
+nav .lang a:hover { color: var(--cream); }
+
+nav .lang a.on {
+    background: var(--surface);
+    color: var(--flame);
+}
 
 /* ── the conversation ────────────────────────────────────────────── */
 
@@ -126,10 +279,32 @@ nav a:hover { color: var(--cream); }
 
 .who {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
+    line-height: 1.4;
     color: var(--muted);
-    margin-bottom: 0.35rem;
-    letter-spacing: 0.02em;
+    opacity: 0.75;
+    margin-bottom: 0.45rem;
+}
+
+/* letter-spacing is for Latin only. In Arabic it severs the joins between
+   letters and the word visibly comes apart — أنت becomes أ ن ت. */
+html[lang="en"] .who { letter-spacing: 0.05em; }
+
+/* --muted is tuned for text on the dark page. The person's own card is a much
+   lighter purple, and --muted sits almost on top of it — the label vanished.
+   On that card the label goes light instead, and stays quiet through opacity
+   rather than through colour. */
+.msg-user .who {
+    color: var(--cream);
+    opacity: 0.6;
+}
+
+/* The Companion's label has no card around it — it floats on open background,
+   so at the same size it reads as smaller than the one on the person's card
+   and gets lost. It needs a little more presence to hold the same weight. */
+.msg-companion .who {
+    font-size: 0.86rem;
+    opacity: 0.85;
 }
 
 .msg-crisis .who { color: var(--alarm); }
@@ -272,6 +447,11 @@ input[type="radio"] {
 /* ── phones ──────────────────────────────────────────────────────── */
 
 @media (max-width: 30rem) {
+    /* No margins left to put them in, and a permanent animation is a battery
+       cost for something nobody can see. The one-off shower stays — it is
+       brief, and on a phone it reads across the whole screen. */
+    .stars, .stars::before, .stars::after { display: none; }
+
     body { padding: 0 0.75rem 3rem; font-size: 1rem; }
     main { padding: 0.4rem 1rem 1.6rem; border-radius: 14px; margin-top: 1rem; }
     h1 { font-size: 1.4rem; }
