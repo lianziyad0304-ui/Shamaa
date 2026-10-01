@@ -7,7 +7,7 @@
 
 {% if past %}
     {% for night, entries in past %}
-        <h2 class="muted">{{ fmt_date(night) }}</h2>
+        <h2 class="day">{{ fmt_date(night) }}</h2>
         {% for e in entries %}
             <div class="msg msg-user">
                 <p dir="auto">{{ e.text }}</p>

@@ -6,18 +6,23 @@
    Colours live as variables at the top. Change them there, not below. */
 
 :root {
-    /* A navy ramp, and one warm light above it. Ordinary text is kept cool
-       and dim on purpose — if everything were the warm yellow, the yellow
-       would stop meaning anything. It is reserved for light: headings, the
-       person's own quoted words, the button, the flame. */
+    /* A plum ground with one warm light above it. The rule the whole page
+       follows: text is the clearest thing on screen, decoration is barely
+       there. The reverse — vivid borders over dim text — is what makes a
+       page feel cheap and tiring, whatever the colours are. */
     --bg:       #261C2C;   /* the page — deepest, furthest back */
     --surface:  #3E2C41;   /* writing box, crisis card */
-    --raised:   #5C527F;   /* their own words, lifted forward */
-    --amber:    #D6CD6D;   /* flame's outer edge, borders, button */
-    --flame:    #E8E085;   /* the light itself */
-    --cream:    #E2DEE8;   /* body text — cool, so the light stands apart */
-    --muted:    #6E85B2;   /* quiet text */
-    --line:     #5C527F;   /* hairlines */
+    --raised:   #5C527F;   /* edges on the person's own words */
+
+    /* Halfway between the original #E8E085 and a full gold #E6C068 — each
+       channel averaged. Keeps some of the brightness the first one had,
+       without the green cast that was fighting the plum. */
+    --amber:    #D1B95E;   /* flame's outer edge, borders, button */
+    --flame:    #E7D076;   /* the light itself */
+
+    --cream:    #EBE4E6;   /* body text — warm, to sit with the plum ground */
+    --muted:    #9A8BA4;   /* quiet text — plum family, not blue */
+    --line:     #4A3A50;   /* hairlines — barely visible by design */
     --alarm:    #D97B6C;   /* crisis only — used nowhere else */
 
     --radius: 14px;
@@ -131,7 +136,11 @@ body {
        Alexandria for every Arabic character and uses Fraunces for Latin.
        Two families rather than one: Fraunces has a character no Arabic-and-
        Latin family matches, and that was worth more here than a perfect pair. */
-    font-family: "Fraunces", "Parastoo", Georgia, "Noto Naskh Arabic", serif;
+    /* Fraunces for Latin; the browser falls through to Readex Pro for every
+       Arabic character. Readex was drawn for Arabic rather than adapted to
+       it — wider counters, softer joins, and it stays legible at light
+       weights on a dark ground, which Parastoo did not. */
+    font-family: "Fraunces", "Readex Pro", Georgia, "Noto Naskh Arabic", serif;
     font-weight: 300;
     font-size: 1.05rem;
     line-height: 1.9;            /* thin text needs even more air than usual */
@@ -141,17 +150,29 @@ body {
 /* The page's content sits inside a hairline frame, slightly lifted off the
    background, so text is held rather than floating. Faint on purpose — it
    should register as a container, not as a box you keep noticing. */
-/* Parastoo ships 400-700 only — there is no thin. Asking for 300 just renders
-   400, so the Arabic is set at its real weight and sized up instead. */
-html[lang="ar"] body { font-weight: 400; font-size: 1.22rem; }
+/* Readex at 300: light enough to feel calm, heavy enough to hold on a dark
+   background. Arabic also wants more leading than Latin — 2.05 rather than
+   the 1.9 the rest of the page uses. */
+html[lang="ar"] body {
+    font-weight: 300;
+    font-size: 1.02rem;
+    line-height: 2.05;
+}
 html[lang="ar"] h1,
-html[lang="ar"] h2 { font-weight: 500; }
+html[lang="ar"] h2 { font-weight: 400; }
 
 /* The writing itself is Arabic whichever language the interface is in, so the
-   entries and the Companion's replies get the same bump on the English pages
-   too — otherwise Arabic looks shrunken inside an English page. */
-.msg p { font-size: 1.18rem; }
+   entries and the Companion's replies get the same treatment on the English
+   pages too — otherwise Arabic looks shrunken inside an English page. */
+.msg p {
+    font-size: 0.94rem;
+    line-height: 1.95;
+}
 
+/* No border here any more. There were four framed boxes on one screen — the
+   page, each message, the crisis card, plus a bright accent edge — and every
+   frame tells the eye to stop. The shadow alone is enough to lift the page
+   off the background, without drawing another line. */
 main {
     position: relative;
     z-index: 1;                     /* sits over the stars, hiding them behind
@@ -159,11 +180,9 @@ main {
     max-width: var(--measure);
     margin: 1.5rem auto 0;
     padding: 0.5rem 1.6rem 2rem;
-    border: 2px solid #000;
     border-radius: 18px;
     background: var(--surface);
-    box-shadow: 0 8px 30px #0008;   /* the shadow is what makes the black read
-                                       as an edge rather than a dark smear */
+    box-shadow: 0 10px 40px #0009;
 }
 
 h1 {
@@ -252,12 +271,20 @@ nav .lang a.on {
     max-width: 85%;
 }
 
-/* what the person wrote — raised, and pulled to the start edge (right in RTL) */
+/* What the person wrote. Deliberately NOT a solid block of colour: a filled,
+   heavily-rounded bubble is the most worn-out pattern on the web — every chat
+   app and every template uses it, and it reads as generic before a word is
+   read. It also shouts louder than the writing it contains.
+   So: a barely-there wash, their palette colour demoted to a hairline, and a
+   smaller radius. The accent edge marks whose words these are. */
 .msg-user {
-    background: var(--raised);
+    background: #ffffff0a;
+    border: 1px solid #ffffff14;      /* a hairline, not a coloured outline */
+    border-inline-start: 1px solid var(--amber);   /* was 2px and the brightest
+                                         line on the page, for a label's job */
+    border-radius: 10px;
     margin-inline-start: 0;
     margin-inline-end: auto;
-    border-inline-start: 2px solid var(--amber);
 }
 
 /* the Companion — quieter, set back */
@@ -273,6 +300,7 @@ nav .lang a.on {
 .msg-crisis {
     background: var(--bg);          /* recessed, not raised — it is a stop */
     border: 1px solid var(--alarm);
+    border-radius: 10px;
     max-width: 100%;
     white-space: pre-line;       /* the message is written with real line breaks */
 }
@@ -294,9 +322,11 @@ html[lang="en"] .who { letter-spacing: 0.05em; }
    lighter purple, and --muted sits almost on top of it — the label vanished.
    On that card the label goes light instead, and stays quiet through opacity
    rather than through colour. */
+/* The card is no longer a bright block, so the label can go back to the quiet
+   colour the rest of the page uses. */
 .msg-user .who {
-    color: var(--cream);
-    opacity: 0.6;
+    color: var(--muted);
+    opacity: 0.85;
 }
 
 /* The Companion's label has no card around it — it floats on open background,
@@ -373,6 +403,29 @@ cite {
 }
 
 /* ── history ─────────────────────────────────────────────────────── */
+
+/* The date leads the page rather than labelling a card. A journal is read by
+   day, so the day is the thing that divides it — large, quiet, with real air
+   above it. Borrowed from how dated feeds in journalling apps are built. */
+.day {
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    opacity: 0.9;
+    margin: 3.2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.day:first-of-type { margin-top: 1.8rem; }
+
+/* The entries under a date are that day's writing, so they sit in from the
+   edge — the indent is what ties them to the heading above. */
+.day + .msg,
+.day ~ .msg {
+    margin-inline-start: 0.9rem;
+    max-width: calc(100% - 0.9rem);
+}
 
 ul { list-style: none; padding: 0; }
 
