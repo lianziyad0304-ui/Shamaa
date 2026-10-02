@@ -155,8 +155,8 @@ body {
    the 1.9 the rest of the page uses. */
 html[lang="ar"] body {
     font-weight: 300;
-    font-size: 1.02rem;
-    line-height: 2.05;
+    font-size: 0.95rem;
+    line-height: 2.0;
 }
 html[lang="ar"] h1,
 html[lang="ar"] h2 { font-weight: 400; }
@@ -168,14 +168,14 @@ html[lang="ar"] h2 { font-weight: 400; }
    Giving them the same size made them read as equals — so the size difference
    is what says which one the page is actually about. */
 .msg-user p {
-    font-size: 0.95rem;
-    line-height: 1.95;
+    font-size: 0.89rem;
+    line-height: 1.9;
 }
 
 .msg-companion p,
 .msg-crisis p {
-    font-size: 0.86rem;
-    line-height: 1.95;
+    font-size: 0.81rem;
+    line-height: 1.9;
 }
 
 .msg-companion p { opacity: 0.88; }
