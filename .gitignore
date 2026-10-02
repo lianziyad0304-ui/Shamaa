@@ -6,3 +6,6 @@ __pycache__/
 shamaa.db
 shamaa.db-journal
 instance/
+
+# database backups — personal entries, never publish
+shamaa.db.backup-*

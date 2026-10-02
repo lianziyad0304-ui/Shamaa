@@ -208,6 +208,61 @@ going to depend on a network.
 
 ---
 
+## Security and privacy
+
+### What is actually protected
+
+Shamaa as built is a **single-user app running on one machine**. That is not a
+limitation that was worked around — it is the reason the data is as safe as it is.
+
+- Entries live in one SQLite file on the person's own device
+- There is no server, so there is no server to breach
+- There are no accounts, so there is no password to steal
+- Nothing is transmitted except the text of an entry when the Companion answers
+
+The realistic threat to a user of this app is **someone taking the device and
+opening it**. Hosting the app would not reduce that risk. It would add new ones.
+
+### What the AI provider sees
+
+Every entry is sent to OpenRouter, and from there to the model provider, so the
+Companion can answer. **No amount of application security changes this.** Entries
+by someone in Gaza are processed on servers outside Gaza, by companies subject to
+other countries' laws.
+
+There is no technical fix inside this project's scope — a model small enough to
+run on the device would not write usable Palestinian Arabic. The only honest
+response is to say so plainly, which the landing page now does:
+
+> اللي بتكتبه بينحفظ على جهازك. وعشان شمعة ترد عليك، بينبعت كمان لخدمة ذكاء اصطناعي برّا الجهاز.
+
+The crisis path is the exception: `detect_crisis()` runs before any request, so
+the most sensitive thing a person can write is the one thing that never leaves
+the machine.
+
+### What publishing it would require
+
+This app is **not safe to put on the internet as it stands**, and the gap is not
+a missing password. It would need, at minimum:
+
+| | Why |
+|---|---|
+| Accounts with hashed passwords (argon2/bcrypt) | never store a password as text |
+| HTTPS, enforced | without it everything crosses the network in the clear |
+| A `user_id` column and per-user queries | the schema has none — every row is currently shared |
+| Signed session cookies with expiry | |
+| Rate limiting per account | one user could otherwise drain the API credit in a night |
+| Encryption at rest | and this is the hard one: if the server can read the entries, so can anyone who obtains the server |
+
+Most free hosts also wipe the filesystem on restart, so SQLite would have to be
+replaced with a managed database — which means a third party holds the journals.
+
+**A hosted journal with incomplete security is more dangerous than a local one
+with none**, because it concentrates many people's writing in one place and puts
+it within reach of anyone on the network. That is why this was left local.
+
+---
+
 ## Limits, honestly
 
 - **Not a medical device, not therapy, not a crisis service.** It says so itself

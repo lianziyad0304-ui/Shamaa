@@ -27,7 +27,8 @@ STRINGS = {
             "and how they want to treat the people closest to them. "
             "Here you write, and each week we read back what you've been saying."
         ),
-        "index_privacy": "Everything you write stays on your device.",
+        "index_privacy": ("What you write is saved on your own device. To answer you, "
+                          "it is also sent to an AI service outside it."),
         "index_cta": "Start tonight →",
 
         "setup_title": "Before we start",
@@ -74,7 +75,8 @@ STRINGS = {
             "بس لما يكون الضغط طويل، بينسى الواحد مين هو، وكيف بيحب يعامل أقرب الناس إله. "
             "هون بتكتب، وبنقرأ سوا كل أسبوع شو كنت عم بتحكي."
         ),
-        "index_privacy": "كل اللي بتكتبه بيضل على جهازك.",
+        "index_privacy": ("اللي بتكتبه بينحفظ على جهازك. وعشان شمعة ترد عليك، "
+                          "بينبعت كمان لخدمة ذكاء اصطناعي برّا الجهاز."),
         "index_cta": "ابدأ الليلة ←",
 
         "setup_title": "قبل ما نبدأ",

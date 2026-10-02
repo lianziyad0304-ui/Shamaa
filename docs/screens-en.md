@@ -72,7 +72,7 @@ Notes flag places where the English loses something.
 | شمعة مش برنامج بيصلّح الوضع — ما في إشي بيصلّح اللي صاير. | Shamaa is not a program that fixes the situation — nothing fixes what is happening. |
 | بس لما يكون الضغط طويل، بينسى الواحد مين هو، وكيف بيحب يعامل أقرب الناس إله. | But when pressure lasts a long time, a person forgets who they are, and how they want to treat the people closest to them. |
 | هون بتكتب، وبنقرأ سوا كل أسبوع شو كنت عم بتحكي. | Here you write, and each week we read together what you have been saying. |
-| كل اللي بتكتبه بيضل على جهازك. | Everything you write stays on your device. |
+| اللي بتكتبه بينحفظ على جهازك. وعشان شمعة ترد عليك، بينبعت كمان لخدمة ذكاء اصطناعي برّا الجهاز. | What you write is saved on your own device. To answer you, it is also sent to an AI service outside it. |
 | ابدأ الليلة ← | Start tonight → |
 
 ---
