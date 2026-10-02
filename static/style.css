@@ -164,10 +164,21 @@ html[lang="ar"] h2 { font-weight: 400; }
 /* The writing itself is Arabic whichever language the interface is in, so the
    entries and the Companion's replies get the same treatment on the English
    pages too — otherwise Arabic looks shrunken inside an English page. */
-.msg p {
-    font-size: 0.94rem;
+/* The person's writing is the content; the Companion's reply is a note on it.
+   Giving them the same size made them read as equals — so the size difference
+   is what says which one the page is actually about. */
+.msg-user p {
+    font-size: 0.95rem;
     line-height: 1.95;
 }
+
+.msg-companion p,
+.msg-crisis p {
+    font-size: 0.86rem;
+    line-height: 1.95;
+}
+
+.msg-companion p { opacity: 0.88; }
 
 /* No border here any more. There were four framed boxes on one screen — the
    page, each message, the crisis card, plus a bright accent edge — and every
@@ -264,8 +275,10 @@ nav .lang a.on {
 
 /* ── the conversation ────────────────────────────────────────────── */
 
+/* Space between exchanges is what makes a page feel calm — more reliably than
+   any colour does. Quiet apps leave far more of it than feels right at first. */
 .msg {
-    margin: 1.5rem 0;
+    margin: 2.4rem 0;
     padding: 1rem 1.15rem;
     border-radius: var(--radius);
     max-width: 85%;

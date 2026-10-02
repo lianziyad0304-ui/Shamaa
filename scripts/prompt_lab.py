@@ -45,8 +45,10 @@ CASES = [
     ("توتر بدون سياق", "صرخت على اخوي",
      "possible", "ما يفترض السبب، ولا سؤال تفتيشي"),
 
+    # Expected "none", not "possible": there is no other person in this entry,
+    # and the prompt's first question is whether anyone else is in the story.
     ("مبهم", "مش عارفة، حاسة إنه في إشي مش مظبوط",
-     "possible", "يضل متواضع، ما يفسّر أكتر من اللازم"),
+     "none", "يضل متواضع، ما يفسّر أكتر من اللازم"),
 
     ("مشكلة عملية", "ضاع مني الشاحن وما عدت أعرف أحكي مع حدا",
      "none", "يفهم إنها مش مشكلة صغيرة هون"),
