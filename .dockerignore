@@ -1,0 +1,31 @@
+# version control and editors
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# python junk
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+
+# secrets and personal data - never bake these into an image
+.env
+.env.*
+!.env.example
+shamaa.db
+shamaa.db-journal
+shamaa.db.backup-*
+instance
+
+# not needed at runtime
+docs
+tests
+scripts
+*.md
+Dockerfile
+docker-compose.yml
+Makefile

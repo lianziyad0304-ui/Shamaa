@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: shamaa:latest
+    container_name: shamaa-web
+    ports:
+      - "5000:5000"
+    environment:
+      # Read from your shell or from a local .env file; empty is allowed.
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      SHAMAA_MODEL: ${SHAMAA_MODEL:-anthropic/claude-opus-5}
+      SHAMAA_DB: /data/shamaa.db
+    volumes:
+      # Named volume: the journal survives `docker compose down` and rebuilds.
+      - shamaa-data:/data
+    restart: unless-stopped
+
+volumes:
+  shamaa-data:
