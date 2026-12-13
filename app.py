@@ -1,11 +1,15 @@
+import os
 from pathlib import Path
 
 from flask import Flask, request, render_template, redirect
-from shamaa import crisis, db, nights, companion, reflector, strings
+from shamaa import config, crisis, db, nights, companion, reflector, strings
 from shamaa import llm as llm_module
 
 
-DB_PATH = Path(__file__).parent / "shamaa.db"
+# Defaults to shamaa.db next to this file. Set SHAMAA_DB in .env to point at a
+# throwaway file instead — useful for recording a demo without touching a real
+# journal, and the reason that option exists at all.
+DB_PATH = config.db_path()
 
 # Shown when the Companion cannot answer — no internet, no credit, API down.
 # The entry is still saved either way; only the reply is missing.
@@ -49,6 +53,16 @@ def create_app(llm=None):
         if not back.startswith(request.host_url):
             back = "/"
         return redirect(back)
+
+    @app.route("/health")
+    def health():
+        """Liveness + storage check, used by the Docker HEALTHCHECK and CI."""
+        try:
+            db.get_setting(DB_PATH, "gender")
+        except Exception as exc:
+            app.logger.error("health check failed: %s", exc)
+            return {"status": "unhealthy"}, 503
+        return {"status": "ok"}
 
     @app.route("/")
     def index():
@@ -147,4 +161,10 @@ def create_app(llm=None):
 
 
 if __name__ == "__main__":
-    create_app().run(debug=True)
+    # Local development: http://127.0.0.1:5000 with the reloader on.
+    # Inside Docker the app is served by gunicorn instead (see Dockerfile).
+    create_app().run(
+        host=os.environ.get("SHAMAA_HOST", "127.0.0.1"),
+        port=int(os.environ.get("SHAMAA_PORT", "5000")),
+        debug=os.environ.get("SHAMAA_DEBUG", "1") == "1",
+    )
