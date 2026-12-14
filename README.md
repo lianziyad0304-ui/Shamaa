@@ -120,6 +120,48 @@ fails first; a direct mobile line moves with whoever holds the phone.
 to confirm these.**
 
 ---
+## Run with Docker (recommended)
+
+Requires Docker and Docker Compose. No Python install and no API key are needed.
+
+### Build and run
+
+git clone https://github.com/lianziyad0304-ui/Shamaa.git
+cd Shamaa
+docker compose up -d --build
+
+Then open http://localhost:5000.
+
+To check that it works:
+
+docker ps
+curl http://localhost:5000/health
+
+docker ps should show the container shamaa-web as healthy, and /health returns
+{"status":"ok"}.
+
+### Stop and clean up
+
+docker compose down          # stop and remove the container (journal data is kept)
+docker compose down -v       # also delete the data volume (deletes all entries)
+docker image rm shamaa:latest   # remove the image
+
+### Configuration
+
+| Item | Value |
+|---|---|
+| Port | 5000 (host) mapped to 5000 (container) |
+| Database | /data/shamaa.db, stored in the Docker volume shamaa-data |
+| SHAMAA_DB | database path inside the container |
+| SHAMAA_HOST / SHAMAA_PORT | bind address and port (0.0.0.0 and 5000 in the container) |
+| OPENROUTER_API_KEY / SHAMAA_MODEL | optional; without a key the journal works and the Companion shows its fallback message |
+
+## Bonus features
+
+- A, Docker Compose: docker-compose.yml runs the app with one command and keeps data in a named volume.
+- C, Multi-stage build: the Dockerfile installs dependencies in a builder stage and copies only what is needed into a slim runtime image that runs as a non-root user.
+- D, Healthcheck: a /health endpoint plus a Docker HEALTHCHECK; docker ps shows the container as healthy.
+- G, PR workflow: docs/notes.md was added through a feature branch and Pull Request #1.
 
 ## Running it
 
@@ -277,8 +319,53 @@ it within reach of anyone on the network. That is why this was left local.
 
 ---
 
+
 ## Credits
 
 Built solo. The system prompts, the crisis phrase lists, and the Arabic
 throughout were written and tuned against real sample entries; the
 displaced-stress catch was tested case by case with `scripts/prompt_lab.py`.
+
+
+
+## Run with Docker (recommended)
+
+Requires Docker and Docker Compose. No Python install and no API key are needed.
+
+### Build and run
+
+    git clone https://github.com/lianziyad0304-ui/Shamaa.git
+    cd Shamaa
+    docker compose up -d --build
+
+Then open http://localhost:5000.
+
+To check that it works:
+
+    docker ps
+    curl http://localhost:5000/health
+
+docker ps should show the container shamaa-web as healthy, and /health returns {"status":"ok"}.
+
+### Stop and clean up
+
+    docker compose down            # stop and remove the container (journal data is kept)
+    docker compose down -v         # also delete the data volume (deletes all entries)
+    docker image rm shamaa:latest  # remove the image
+
+### Configuration
+
+| Item | Value |
+|---|---|
+| Port | 5000 on the host, mapped to 5000 in the container |
+| Database | /data/shamaa.db, stored in the Docker volume shamaa-data |
+| SHAMAA_DB | database path inside the container |
+| SHAMAA_HOST / SHAMAA_PORT | bind address and port (0.0.0.0 and 5000 in the container) |
+| OPENROUTER_API_KEY / SHAMAA_MODEL | optional; without a key the journal works and the Companion shows its fallback message |
+
+## Bonus features
+
+- A, Docker Compose: docker-compose.yml runs the app with one command and keeps data in a named volume.
+- C, Multi-stage build: the Dockerfile installs dependencies in a builder stage and copies only what is needed into a slim runtime image that runs as a non-root user.
+- D, Healthcheck: a /health endpoint plus a Docker HEALTHCHECK; docker ps shows the container as healthy.
+- G, PR workflow: docs/notes.md was added through a feature branch and Pull Request #1.
