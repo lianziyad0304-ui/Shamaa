@@ -369,3 +369,55 @@ docker ps should show the container shamaa-web as healthy, and /health returns {
 - C, Multi-stage build: the Dockerfile installs dependencies in a builder stage and copies only what is needed into a slim runtime image that runs as a non-root user.
 - D, Healthcheck: a /health endpoint plus a Docker HEALTHCHECK; docker ps shows the container as healthy.
 - G, PR workflow: docs/notes.md was added through a feature branch and Pull Request #1.
+
+
+## Deploying on a VPS
+
+This is the same Docker setup as above, deployed on a remote Linux server instead of my laptop.
+
+**Provider:** iximiuz Labs, "Docker Playground" (free plan). It is a Linux VM with Docker preinstalled, used through a browser terminal. Plan: Free (1 hour of runtime per day, no persistent storage).
+
+**Why this provider:** ClawCloud Run, the recommended provider, had shut down, and the Nodaroo link showed an error after login. The instructor approved iximiuz Labs instead.
+
+### Steps
+
+1. Check that Git and Docker are installed:
+
+```
+git --version
+docker --version
+docker compose version
+```
+
+If they are missing on a fresh Ubuntu or Debian server: `sudo apt-get update && sudo apt-get install -y git`, and `curl -fsSL https://get.docker.com | sh` for Docker. On this server they were already installed.
+
+2. Clone the repository:
+
+```
+git clone https://github.com/lianziyad0304-ui/Shamaa.git
+cd Shamaa
+```
+
+3. Build the image:
+
+```
+docker compose build
+```
+
+4. Run the container and check it:
+
+```
+docker compose up -d
+docker ps
+curl http://localhost:5000/health
+```
+
+5. Open the app: in the playground, use "Expose HTTP port" with port 5000. It gives a URL that opens Shamaa in the browser.
+
+### Production URL
+
+https://6b2d8c63553768acdf576461-95e677.node-eu-13e2.iximiuz.com
+
+This URL is private (only the playground owner can open it) and temporary: it only worked during the session on 24 December 2026, because the playground is deleted when the session ends. Screenshots of the whole deployment are in `docs/screenshots/` (files 05 to 10).
+
+![Shamaa running on the VPS](docs/screenshots/09-vps-shamaa-in-browser.png)
