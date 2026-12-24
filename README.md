@@ -377,7 +377,7 @@ This is the same Docker setup as above, deployed on a remote Linux server instea
 
 **Provider:** iximiuz Labs, "Docker Playground" (free plan). It is a Linux VM with Docker preinstalled, used through a browser terminal. Plan: Free (1 hour of runtime per day, no persistent storage).
 
-**Why this provider:** ClawCloud Run, the recommended provider, had shut down, and the Nodaroo link showed an error after login. The instructor approved iximiuz Labs instead.
+**Why this provider:** ClawCloud Run, the recommended provider, had shut down, and the Nodaroo link showed an error after login. A classmate told me about iximiuz Labs, which gives a free Linux server with Docker.
 
 ### Steps
 
